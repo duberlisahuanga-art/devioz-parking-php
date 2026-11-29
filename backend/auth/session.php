@@ -53,6 +53,11 @@ function is_driver(): bool
     return (current_user()['role'] ?? null) === 'driver';
 }
 
+function is_security(): bool
+{
+    return (current_user()['role'] ?? null) === 'security';
+}
+
 function require_auth(): array
 {
     $user = current_user();

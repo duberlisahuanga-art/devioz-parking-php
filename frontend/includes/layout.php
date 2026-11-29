@@ -105,16 +105,20 @@ function status_label(string $status): string
 
 function role_label(string $role): string
 {
-    return $role === 'admin'
-        ? 'Administrador'
-        : 'Conductor';
+    return match ($role) {
+        'admin' => 'Administrador',
+        'security' => 'Personal de seguridad',
+        default => 'Conductor',
+    };
 }
 
 function role_icon(string $role): string
 {
-    return $role === 'admin'
-        ? 'bi-shield-check'
-        : 'bi-person-badge';
+    return match ($role) {
+        'admin' => 'bi-shield-check',
+        'security' => 'bi-shield-lock',
+        default => 'bi-person-badge',
+    };
 }
 
 function user_initials(string $name): string
@@ -281,6 +285,16 @@ function menu_items(string $role): array
         ];
     }
 
+    if ($role === 'security') {
+        return [
+            ['dashboard', 'bi-speedometer2', 'Dashboard', '/frontend/security/dashboard.php', 'Resumen operativo'],
+            ['reservas', 'bi-calendar-check', 'Reservas', '/frontend/security/reservas.php', 'Control de accesos'],
+            ['espacios', 'bi-grid-3x3-gap', 'Espacios', '/frontend/security/espacios.php', 'Estado de plazas'],
+            ['vehiculos', 'bi-car-front', 'Vehículos', '/frontend/security/vehiculos.php', 'Consulta operativa'],
+            ['camaras', 'bi-camera-video', 'Cámaras', '/frontend/security/camaras.php', 'Monitoreo y grabaciones'],
+        ];
+    }
+
     return [
 
         [
@@ -345,6 +359,17 @@ function page_description(string $active, string $role): string
             'finanzas' => 'Controla ingresos, egresos y movimientos financieros.',
             'auditoria' => 'Consulta el historial de acciones realizadas.',
             default => 'Gestión de Devioz Parking.',
+        };
+    }
+
+    if ($role === 'security') {
+        return match ($active) {
+            'dashboard' => 'Resumen operativo del estacionamiento.',
+            'reservas' => 'Verifica reservas y registra ingresos o salidas.',
+            'espacios' => 'Consulta el estado actual de las 40 plazas.',
+            'vehiculos' => 'Consulta vehículos y autorizaciones de ingreso.',
+            'camaras' => 'Monitorea cámaras y grabaciones autorizadas.',
+            default => 'Panel operativo del personal de seguridad.',
         };
     }
 

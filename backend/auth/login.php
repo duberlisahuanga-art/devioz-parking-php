@@ -17,6 +17,10 @@ try {
         redirect_to('/frontend/admin/dashboard.php');
     }
 
+    if (($user['role'] ?? '') === 'security') {
+        redirect_to('/frontend/security/dashboard.php');
+    }
+
     redirect_to('/frontend/conductor/dashboard.php');
 } catch (Throwable $e) {
     if ($e instanceof RateLimitException) {

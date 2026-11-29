@@ -11,9 +11,10 @@ $sessionName = htmlspecialchars(
     'UTF-8'
 );
 $logoutUrl = htmlspecialchars(app_url('/backend/auth/logout.php'), ENT_QUOTES, 'UTF-8');
-$panelUrl = htmlspecialchars(app_url(is_admin()
+$panelPath = is_admin()
     ? '/frontend/admin/dashboard.php'
-    : '/frontend/conductor/dashboard.php'), ENT_QUOTES, 'UTF-8');
+    : (is_security() ? '/frontend/security/dashboard.php' : '/frontend/conductor/dashboard.php');
+$panelUrl = htmlspecialchars(app_url($panelPath), ENT_QUOTES, 'UTF-8');
 
 /*
 |--------------------------------------------------------------------------

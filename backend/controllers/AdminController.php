@@ -4,9 +4,22 @@ declare(strict_types=1);
 
 final class AdminController
 {
+    public static function createSecurityUser(array $input): int
+    {
+        return self::createPrivilegedUser($input, 'security');
+    }
+
     public static function createAdministrator(array $input): int
     {
+        return self::createPrivilegedUser($input, 'admin');
+    }
+
+    private static function createPrivilegedUser(array $input, string $role): int
+    {
         $admin = require_admin();
+        if (!in_array($role, ['admin', 'security'], true)) {
+            throw new LogicException('Rol de cuenta no permitido.');
+        }
         foreach (['name', 'email', 'password', 'password_confirmation'] as $field) {
             if (!is_string($input[$field] ?? null)) {
                 throw new ValidationException('Completa nombre, correo y ambas contraseñas.');
@@ -29,7 +42,7 @@ final class AdminController
         }
         $hash = password_hash($input['password'], PASSWORD_DEFAULT);
         try {
-            return transaction(function () use ($admin, $name, $email, $hash): int {
+            return transaction(function () use ($admin, $name, $email, $hash, $role): int {
                 $query = db()->prepare('SELECT role,status,session_version FROM users WHERE id=:id FOR UPDATE');
                 $query->execute(['id' => $admin['id']]);
                 $actor = $query->fetch();
@@ -37,7 +50,7 @@ final class AdminController
                     !$actor || $actor['role'] !== 'admin' || $actor['status'] !== 'active'
                     || (int) $actor['session_version'] !== (int) ($_SESSION['session_version'] ?? 0)
                 ) {
-                    throw new ValidationException('Tu sesión ya no permite crear administradores. Inicia sesión nuevamente.');
+                    throw new ValidationException('Tu sesión ya no permite crear cuentas. Inicia sesión nuevamente.');
                 }
                 if (User::findByEmail($email)) {
                     throw new ValidationException('El correo ya está registrado. Utiliza otro correo electrónico.');
@@ -46,17 +59,19 @@ final class AdminController
                     'name' => $name,
                     'email' => $email,
                     'password' => $hash,
-                    'role' => 'admin',
+                    'role' => $role,
                     'status' => 'active',
                 ]);
                 AuditService::log(
                     'Usuarios',
-                    'Administrador creado',
-                    'Se creó una cuenta con acceso administrativo completo.',
+                    $role === 'admin' ? 'Administrador creado' : 'Personal de seguridad creado',
+                    $role === 'admin'
+                        ? 'Se creó una cuenta con acceso administrativo completo.'
+                        : 'Se creó una cuenta con permisos operativos de seguridad.',
                     'User',
                     $id,
                     $email,
-                    ['created_user' => ['name' => $name, 'role' => 'admin', 'status' => 'active']],
+                    ['created_user' => ['name' => $name, 'role' => $role, 'status' => 'active']],
                     actor: $admin
                 );
                 return $id;

@@ -15,7 +15,7 @@ CREATE TABLE users (
     password VARCHAR(255) NOT NULL,
     phone VARCHAR(30) NULL,
 
-    role ENUM('admin', 'driver') NOT NULL DEFAULT 'driver',
+    role ENUM('admin', 'security', 'driver') NOT NULL DEFAULT 'driver',
     status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
 
     terms_accepted_at DATETIME NULL,

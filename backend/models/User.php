@@ -51,7 +51,7 @@ final class User
             $params['search1'] = '%' . $search . '%';
             $params['search2'] = '%' . $search . '%';
         }
-        if (in_array($role, ['admin', 'driver'], true)) {
+        if (in_array($role, ['admin', 'security', 'driver'], true)) {
             $sql .= ' AND u.role = :role';
             $params['role'] = $role;
         }
@@ -107,6 +107,7 @@ final class User
             "SELECT COUNT(*) AS total,
                     SUM(role='admin') AS admins,
                     SUM(role='driver') AS drivers,
+                    SUM(role='security') AS security_staff,
                     SUM(status='active') AS active_users,
                     SUM(status='inactive') AS inactive_users
              FROM users"

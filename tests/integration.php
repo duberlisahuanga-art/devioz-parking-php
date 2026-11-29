@@ -58,7 +58,7 @@ try {
         User::create(['name' => 'Prueba ' . $role, 'email' => $role . '@integration.invalid',
             'password' => password_hash('Testing123!', PASSWORD_DEFAULT), 'role' => $role === 'admin' ? 'admin' : 'driver', 'status' => 'active']);
     }
-    db()->exec("INSERT INTO parkings(id,slug,name) VALUES(1,'devioz','Prueba'); INSERT INTO spaces(id,parking_id,code) VALUES(1,1,'P01'); INSERT INTO vehicles(id,user_id,plate,type) VALUES(1,2,'ABC-123','car')");
+    db()->exec("INSERT INTO parkings(id,slug,name) VALUES(1,'devioz','Prueba'); INSERT INTO spaces(id,parking_id,code) VALUES(1,1,'P01'),(2,1,'P02'); INSERT INTO vehicles(id,user_id,plate,type) VALUES(1,2,'ABC-123','car')");
     $_SESSION['user_id'] = 1;
     check(count(User::all('Prueba')) === 3, 'búsqueda PDO de usuarios');
     $seedHash = password_hash('Testing123!', PASSWORD_DEFAULT);
@@ -117,6 +117,9 @@ try {
     $_SESSION['user_id'] = 2;
     $id = ReservationController::store(['space_id'=>1,'vehicle_id'=>1,'starts_on'=>ReservationController::today()]);
     check(Reservation::find($id)['status'] === 'confirmed', 'reserva creada');
+    rejected(fn() => ReservationController::store(['space_id'=>2,'vehicle_id'=>1,'starts_on'=>ReservationController::today()]), 'vehículo no reserva dos plazas distintas');
+    check(Space::find(2)['status'] === 'available', 'rechazo por vehículo conserva disponible la segunda plaza');
+    check(Vehicle::availableForReservation(2) === [], 'selector excluye vehículo con reserva vigente');
     rejected(fn() => ReservationController::store(['space_id'=>1,'vehicle_id'=>1,'starts_on'=>ReservationController::today()]), 'plaza no se reserva dos veces');
     $payment = Payment::create(['reservation_id'=>$id,'amount'=>'100.00','method'=>'yape','provider'=>'manual','provider_tx_id'=>'123','voucher_path'=>null,'status'=>'pending']);
     Reservation::update($id,['payment_status'=>'pending']);

@@ -33,8 +33,10 @@ render_page_start('Reservar plaza', 'reservar');
                 <button type="button" class="space-filter" data-filter="occupied">Ocupadas</button>
             </div>
 
-            <?php if (!$data['vehicles']): ?>
+            <?php if (($data['registered_vehicle_count'] ?? 0) === 0): ?>
                 <div class="alert alert-warning mt-3">Primero registra un vehículo en <a href="<?= h(DriverContext::url('/frontend/conductor/vehiculos.php')) ?>">Mis vehículos</a>.</div>
+            <?php elseif (!$data['vehicles']): ?>
+                <div class="alert alert-warning mt-3">Todos tus vehículos ya tienen una plaza reservada. Finaliza la mensualidad vigente antes de solicitar otra plaza.</div>
             <?php elseif (!$available): ?>
                 <div class="alert alert-warning mt-3">En este momento no hay plazas disponibles.</div>
             <?php else: ?>
@@ -78,7 +80,7 @@ render_page_start('Reservar plaza', 'reservar');
             </div>
 
             <?php if (!$data['vehicles'] || !$available): ?>
-                <div class="alert alert-secondary mb-0">No puedes continuar hasta registrar un vehículo y disponer de una plaza disponible.</div>
+                <div class="alert alert-secondary mb-0">No puedes continuar hasta tener un vehículo sin reserva vigente y una plaza disponible.</div>
             <?php else: ?>
                 <form method="post" class="reservation-form" data-prevent-double-submit id="reservationForm">
                     <?= csrf_field() ?>

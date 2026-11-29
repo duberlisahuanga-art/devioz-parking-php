@@ -32,3 +32,24 @@ if ($results!==['ACCEPTED','CONFLICT']) throw new RuntimeException('Se aceptaron
 $row=$pdo->query('SELECT p.status,r.payment_status FROM payments p JOIN reservations r ON r.id=p.reservation_id WHERE p.id=1')->fetch(PDO::FETCH_ASSOC);
 if (($row['status']==='paid' && $row['payment_status']!=='paid') || ($row['status']==='rejected' && $row['payment_status']!=='unpaid')) throw new RuntimeException('Estados financieros inconsistentes');
 echo "OK: aprobar y rechazar concurrentemente no produce estados contradictorios.\n";
+
+$pdo->exec("INSERT INTO spaces(id,parking_id,code,status) VALUES
+    (900001,1,'RACE-01','available'),(900002,1,'RACE-02','available');
+    INSERT INTO vehicles(id,user_id,plate,type) VALUES(900001,2,'RAC-001','car')");
+try {
+    $results=race(['reserve-space-900001','reserve-space-900002']);
+    sort($results);
+    if ($results!==['ACCEPTED','CONFLICT']) {
+        throw new RuntimeException('El mismo vehículo obtuvo dos plazas concurrentes');
+    }
+    $count=$pdo->query("SELECT COUNT(*) FROM reservations WHERE vehicle_id=900001 AND status IN ('confirmed','active')")->fetchColumn();
+    if ((int)$count!==1) throw new RuntimeException('La exclusión concurrente por vehículo no se conservó');
+    echo "OK: un vehículo sólo obtiene una plaza ante reservas concurrentes.\n";
+} finally {
+    $pdo->exec("DELETE FROM audit_logs WHERE entity_type='Reservation' AND entity_id IN
+        (SELECT id FROM reservations WHERE vehicle_id=900001);
+        DELETE FROM notifications WHERE event_key LIKE 'reservation:%:created';
+        DELETE FROM reservations WHERE vehicle_id=900001;
+        DELETE FROM vehicles WHERE id=900001;
+        DELETE FROM spaces WHERE id IN (900001,900002)");
+}

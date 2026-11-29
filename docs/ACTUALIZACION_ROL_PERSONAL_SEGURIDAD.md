@@ -103,7 +103,7 @@ Se reforzaron separación de funciones, mínimo privilegio, integridad transacci
 
 ## 25. Reglas de negocio
 
-El ingreso exige reserva confirmada, cancelación no pendiente, periodo vigente en `America/Lima` y pago aprobado. La salida exige reserva activa. Reserva y plaza se actualizan en una transacción.
+El ingreso exige reserva confirmada, cancelación no pendiente, periodo vigente en `America/Lima` y pago aprobado. La salida exige reserva activa. Cada vehículo puede mantener como máximo una reserva `confirmed` o `active`; el vehículo se bloquea durante la creación para evitar dos plazas concurrentes. Reserva y plaza se actualizan en una transacción.
 
 ## 26. Relaciones `include` y `extend`
 
@@ -140,7 +140,7 @@ Consultar [MATRIZ_CASOS_DE_PRUEBA.md](MATRIZ_CASOS_DE_PRUEBA.md).
 ## 34. Resultados reales
 
 - Baseline: 139 PHP, ingreso 11/11, PHPUnit 7/13, PHPStan sin errores, PHPCS sin errores bloqueantes.
-- Integración: 123 comprobaciones correctas en base temporal.
+- Integración: 126 comprobaciones correctas en base temporal.
 - E2E: pendiente porque ya existía un fixture previo que se preservó.
 - DVR y revisión visual: pendientes.
 

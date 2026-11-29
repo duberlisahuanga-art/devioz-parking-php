@@ -18,9 +18,33 @@ final class Vehicle
         return $stmt->fetchAll();
     }
 
+    public static function availableForReservation(int $userId): array
+    {
+        $stmt = db()->prepare(
+            "SELECT v.* FROM vehicles v
+             WHERE v.user_id=:user_id
+               AND NOT EXISTS (
+                   SELECT 1 FROM reservations r
+                   WHERE r.vehicle_id=v.id AND r.status IN ('confirmed','active')
+               )
+             ORDER BY v.created_at DESC,v.id DESC"
+        );
+        $stmt->execute(['user_id' => $userId]);
+        return $stmt->fetchAll();
+    }
+
     public static function findOwned(int $id, int $userId): ?array
     {
         $stmt = db()->prepare('SELECT * FROM vehicles WHERE id = :id AND user_id = :user_id LIMIT 1');
+        $stmt->execute(['id' => $id, 'user_id' => $userId]);
+        return $stmt->fetch() ?: null;
+    }
+
+    public static function findOwnedForUpdate(int $id, int $userId): ?array
+    {
+        $stmt = db()->prepare(
+            'SELECT * FROM vehicles WHERE id=:id AND user_id=:user_id LIMIT 1 FOR UPDATE'
+        );
         $stmt->execute(['id' => $id, 'user_id' => $userId]);
         return $stmt->fetch() ?: null;
     }

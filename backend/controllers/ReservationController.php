@@ -71,9 +71,11 @@ final class ReservationController
             throw new ValidationException('No se encontro el estacionamiento Devioz.');
         }
 
+        $vehicles = Vehicle::forUser((int) $user['id']);
         return [
             'parking' => $parking,
-            'vehicles' => Vehicle::forUser((int) $user['id']),
+            'vehicles' => Vehicle::availableForReservation((int) $user['id']),
+            'registered_vehicle_count' => count($vehicles),
             'spaces' => Space::forParking((int) $parking['id']),
             'monthly_price' => MONTHLY_PRICE,
         ];
@@ -109,10 +111,15 @@ final class ReservationController
                 throw new ValidationException('La plaza seleccionada ya no se encuentra disponible.');
             }
 
-            $vehicle = Vehicle::findOwned($vehicleId, (int) $user['id']);
+            $vehicle = Vehicle::findOwnedForUpdate($vehicleId, (int) $user['id']);
             if (!$vehicle) {
                 AuditService::denied('reservation_vehicle_owner_required');
                 throw new ValidationException('El vehiculo seleccionado no te pertenece.');
+            }
+            if (Vehicle::hasOpenReservation($vehicleId)) {
+                throw new ValidationException(
+                    'Este vehículo ya tiene una plaza reservada. Finaliza esa mensualidad antes de reservar otra.'
+                );
             }
 
             $reservationId = Reservation::create([
@@ -191,9 +198,12 @@ final class ReservationController
             if (!$space || $space['status'] !== 'available' || $other->fetchColumn()) {
                 throw new ValidationException('La plaza ya no está disponible. Elige otra desde Reservar plaza.');
             }
-            if (!Vehicle::findOwned((int) $previous['vehicle_id'], (int) $user['id'])) {
+            if (!Vehicle::findOwnedForUpdate((int) $previous['vehicle_id'], (int) $user['id'])) {
                 AuditService::denied('renewal_vehicle_owner_required');
                 throw new ValidationException('El vehículo ya no pertenece a tu cuenta.');
+            }
+            if (Vehicle::hasOpenReservation((int) $previous['vehicle_id'])) {
+                throw new ValidationException('El vehículo ya tiene otra mensualidad vigente.');
             }
             $today = self::today();
             $id = Reservation::create([

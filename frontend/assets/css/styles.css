@@ -3925,6 +3925,30 @@ html[data-theme=dark] :is(.space-card.status-available,.reservation-space-card.s
 html[data-theme=dark] :is(.space-card.status-reserved,.reservation-space-card.status-reserved){background:#302611;color:#fcd34d;border-color:#635025}
 html[data-theme=dark] :is(.space-card.status-occupied,.reservation-space-card.status-occupied){background:#321820;color:#fca5a5;border-color:#6e2a3a}
 html[data-theme=dark] :is(.space-card.status-maintenance,.reservation-space-card.status-maintenance){background:#1e293b;color:#cbd5e1;border-color:#475569}
+
+/* Driver booking selection takes precedence over availability in both themes. */
+html:root .reservation-layout--driver .space-card.is-selected {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+}
+
+html:root .reservation-layout--driver .space-card.is-selected:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.reservation-layout--driver .space-card:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}
+
+@media (max-width: 575px) {
+  .reservation-layout--driver .space-grid {
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  }
+}
 @media(max-width:991px){.account-settings-shell{grid-template-columns:minmax(0,1fr)}.account-settings-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.account-settings-nav button{flex-direction:column;justify-content:center;padding:10px 5px;gap:5px;font-size:10px}}
 @media(max-width:575px){.account-settings-fields,.account-information,.account-theme-options{grid-template-columns:minmax(0,1fr)}.account-settings-full{grid-column:auto}.account-settings-body{padding:18px}.account-settings-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.topbar{gap:8px}.topbar-actions{gap:6px}.topbar-left{gap:8px}.topbar-icon-btn{width:34px;height:34px;flex-basis:34px;font-size:15px}.notification-center{flex-basis:34px}.notification-panel{right:12px}.topbar-user{gap:0}.page-breadcrumb{font-size:9px}.page-description{display:none}.topbar .page-title{font-size:16px}.topbar .topbar-avatar{width:34px;height:34px}.topbar-menu-btn{width:34px;height:34px}}
 

@@ -15,7 +15,7 @@ $available = array_values(array_filter($data['spaces'], fn(array $s): bool => $s
 $today = date('Y-m-d');
 render_page_start('Reservar plaza', 'reservar');
 ?>
-<div class="reservation-layout">
+<div class="reservation-layout reservation-layout--driver">
     <div class="reservation-panel reservation-panel--primary">
         <div class="panel-card h-100">
             <div class="panel-heading">
@@ -134,27 +134,10 @@ render_page_start('Reservar plaza', 'reservar');
                         </div>
                     </div>
 
-                    <div class="reservation-card reservation-card--summary">
+                    <div class="reservation-card reservation-card--plain" aria-live="polite" aria-atomic="true">
                         <div class="reservation-card__header">
-                            <span>Resumen</span>
-                        </div>
-                        <div class="reservation-summary-list">
-                            <div>
-                                <span>Plaza</span>
-                                <strong id="summarySpace">Sin seleccionar</strong>
-                            </div>
-                            <div>
-                                <span>Vehículo</span>
-                                <strong id="summaryVehicle">Sin seleccionar</strong>
-                            </div>
-                            <div>
-                                <span>Mensualidad</span>
-                                <strong><?= h(money($data['monthly_price'])) ?></strong>
-                            </div>
-                        </div>
-                        <div class="reservation-total-row">
-                            <span>Total de la reserva</span>
-                            <strong><?= h(money($data['monthly_price'])) ?></strong>
+                            <span>Plaza seleccionada</span>
+                            <strong id="summarySpace">Sin seleccionar</strong>
                         </div>
                     </div>
 

@@ -6,7 +6,7 @@ final class CameraController
 {
     public static function index(): array
     {
-        require_admin();
+        require_camera_viewer();
         return array_map([self::class, 'publicData'], Camera::all());
     }
 

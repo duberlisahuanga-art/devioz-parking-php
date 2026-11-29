@@ -93,7 +93,7 @@ final class CameraBridgeService
 
     public static function status(): array
     {
-        require_admin();
+        require_camera_viewer();
         try {
             $configuration = self::configuration();
             $response = json_decode(self::request('GET', '/api'), true, 16, JSON_THROW_ON_ERROR);
@@ -135,7 +135,7 @@ final class CameraBridgeService
 
     public static function signal(int $cameraId, string $quality, string $sdp): array
     {
-        require_admin();
+        require_camera_viewer();
         self::validateOffer($sdp);
         $camera = Camera::find($cameraId);
         if (!$camera) {

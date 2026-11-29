@@ -44,7 +44,7 @@ final class ReservationController
 
     public static function adminData(array $input): array
     {
-        require_admin();
+        require_operational_staff();
         // Expiry is global maintenance: filters only affect the following read.
         ReservationLifecycleService::run();
         $filters = ReservationFilters::fromInput($input);
@@ -130,7 +130,11 @@ final class ReservationController
             ]);
 
             Space::setStatus($spaceId, 'reserved');
-            NotificationService::admins('reservations', 'Nueva reserva', "Se registró la reserva mensual #{$reservationId}.", '/frontend/admin/reservas.php', "reservation:{$reservationId}:created");
+            NotificationService::operational(
+                'Nueva reserva',
+                "Se registró la reserva mensual #{$reservationId}.",
+                "reservation:{$reservationId}:created"
+            );
             AuditService::log(
                 'Reservas',
                 'Creada',
@@ -224,7 +228,7 @@ final class ReservationController
 
     public static function checkin(int $reservationId): void
     {
-        require_admin();
+        require_operational_staff();
         $pdo = db();
         $pdo->beginTransaction();
         try {
@@ -255,7 +259,7 @@ final class ReservationController
 
     public static function checkout(int $reservationId): void
     {
-        require_admin();
+        require_operational_staff();
         $pdo = db();
         $pdo->beginTransaction();
         try {

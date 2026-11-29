@@ -49,7 +49,7 @@ final class Notification
     public static function safeActionUrl(?string $path): ?string
     {
         // Only allow the known account and module routes, never arbitrary URLs.
-        if (!$path || !preg_match('~^/frontend/(?:configuracion\.php|admin/(?:reservas|pagos)\.php|conductor/(?:reservas|pagos)\.php)$~D', $path)) return null;
+        if (!$path || !preg_match('~^/frontend/(?:configuracion\.php|admin/(?:reservas|pagos)\.php|security/reservas\.php|conductor/(?:reservas|pagos)\.php)$~D', $path)) return null;
         return app_url($path);
     }
 

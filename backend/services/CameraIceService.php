@@ -6,7 +6,7 @@ final class CameraIceService
 {
     public static function forAdmin(): array
     {
-        $user = require_admin();
+        $user = require_camera_viewer();
         $path = AppConfig::get('CAMERA_ICE_CONFIG', AppConfig::storage() . '/go2rtc/ice.private.json');
         if (!is_file($path)) {
             return self::build([], (int) $user['id']);

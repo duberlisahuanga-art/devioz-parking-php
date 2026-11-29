@@ -8,9 +8,9 @@ $user = current_user();
 if (!$user || $user['status'] !== 'active') {
     json_response(['error' => 'Inicia sesión nuevamente para ver las cámaras.'], 401);
 }
-if ($user['role'] !== 'admin') {
-    AuditService::denied('camera_stream_admin_required');
-    json_response(['error' => 'Sólo el administrador puede ver las cámaras.'], 403);
+if (!in_array($user['role'], ['admin', 'security'], true)) {
+    AuditService::denied('camera_stream_viewer_required');
+    json_response(['error' => 'No tienes permiso para ver las cámaras.'], 403);
 }
 try {
     if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['action'] ?? '') === 'connectivity') {

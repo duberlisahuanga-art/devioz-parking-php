@@ -38,6 +38,13 @@ try {
     foreach (['finance_expenses.sql', 'account_settings_notifications.sql', 'migrations/20261014_payment_integrity.sql', 'migrations/20261015_reservation_renewals.sql', 'migrations/20261015_password_recovery.sql', 'migrations/20261016_camera_recordings.sql'] as $path) {
         $admin->exec(str_replace('devioz_parking', $database, file_get_contents($root . '/database/' . $path)));
     }
+    $admin->exec("ALTER TABLE cameras ADD COLUMN channel_number TINYINT UNSIGNED NULL,
+        ADD COLUMN location VARCHAR(150) NULL, ADD COLUMN rtsp_path VARCHAR(255) NULL,
+        ADD COLUMN stream_protocol ENUM('hls','webrtc') DEFAULT 'hls',
+        ADD COLUMN preferred_quality ENUM('sub','main') DEFAULT 'sub',
+        ADD COLUMN brightness INT DEFAULT 100, ADD COLUMN contrast INT DEFAULT 100,
+        ADD COLUMN saturation INT DEFAULT 100, ADD COLUMN osd_datetime TINYINT DEFAULT 1,
+        ADD COLUMN osd_camera_name TINYINT DEFAULT 1");
     putenv('DB_HOST=' . $host);
     putenv('DB_DATABASE=' . $database);
     putenv('DB_USERNAME=' . $username);
@@ -66,6 +73,44 @@ try {
     unset($_GET['page']);
     check(Payment::allForAdmin(['search' => 'prueba']) === [], 'búsqueda PDO de pagos vacíos');
     check(AuditLog::all('', 'prueba') === [], 'búsqueda PDO de auditoría vacía');
+    $_SESSION['user_id'] = 1;
+    $securityId = AdminController::createSecurityUser([
+        'name' => 'Personal Seguridad',
+        'email' => 'security@integration.invalid',
+        'password' => 'Testing123!',
+        'password_confirmation' => 'Testing123!',
+    ]);
+    check(User::find($securityId)['role'] === 'security', 'administrador crea cuenta de personal de seguridad');
+    $_SESSION['user_id'] = $securityId;
+    $_SESSION['session_version'] = 0;
+    check(require_security()['role'] === 'security', 'cuenta de seguridad accede a su permiso específico');
+    check(require_operational_staff()['role'] === 'security', 'seguridad posee permiso operativo');
+    try {
+        require_admin();
+        check(false, 'seguridad no obtiene permiso administrativo');
+    } catch (RuntimeException) {
+        check(http_response_code() === 403, 'seguridad es rechazada por permiso administrativo');
+    }
+    foreach ([
+        'pagos' => fn() => AdminController::payments(),
+        'finanzas' => fn() => FinanceController::overview(),
+        'resolver cancelaciones' => fn() => ReservationController::approveCancellation(1),
+        'cerrar mensualidades' => fn() => ReservationController::closeExpired(1),
+        'configurar cámaras' => fn() => CameraController::store([]),
+        'crear grabaciones' => fn() => CameraRecordingService::begin(1, 'webm'),
+    ] as $permission => $operation) {
+        try {
+            $operation();
+            check(false, 'seguridad no accede a ' . $permission);
+        } catch (RuntimeException) {
+            check(http_response_code() === 403, 'seguridad no accede a ' . $permission);
+        }
+    }
+    check(is_array(SecurityController::dashboard()['spaces']), 'seguridad consulta su dashboard operativo');
+    check(is_array(ReservationController::adminData([])['reservations']), 'seguridad consulta reservas operativas');
+    check(is_array(CameraController::index()), 'seguridad consulta cámaras sin configurarlas');
+    $_SESSION['user_id'] = 1;
+    $_SESSION['session_version'] = 0;
     check(db()->query('SELECT @@session.time_zone')->fetchColumn() === '-05:00', 'zona horaria SQL');
     check(monthly_end_date('2024-01-31') === '2024-02-28', 'mensualidad en año bisiesto');
     check(monthly_end_date('2026-01-31') === '2026-02-27', 'mensualidad fin de mes');

@@ -159,14 +159,14 @@ final class CameraRecordingService
 
     public static function recent(int $parkingId): array
     {
-        self::admin();
+        self::viewer();
         self::parking($parkingId);
         return array_map(self::dto(...), CameraRecording::recent($parkingId));
     }
 
     public static function calendar(int $parkingId, ?string $month = null): array
     {
-        self::admin();
+        self::viewer();
         self::parking($parkingId);
         $latestDate = CameraRecording::latestReadyDay($parkingId);
         $month ??= substr($latestDate ?? (new DateTimeImmutable('now', new DateTimeZone('America/Lima')))->format('Y-m-d'), 0, 7);
@@ -200,7 +200,7 @@ final class CameraRecordingService
 
     public static function library(int $parkingId, string $date, ?string $hour = null, string $page = '1'): array
     {
-        self::admin();
+        self::viewer();
         self::parking($parkingId);
         $day = self::libraryDate($date, 'Selecciona una fecha válida con el formato AAAA-MM-DD.');
         if ($hour !== null && !preg_match('/^(?:[01]?[0-9]|2[0-3])$/D', $hour)) {
@@ -265,7 +265,7 @@ final class CameraRecordingService
     /** @return array{recording:array,path:string} */
     public static function media(string $publicId): array
     {
-        self::admin();
+        self::viewer();
         self::validateId($publicId);
         $row = self::required($publicId);
         if ($row['state'] !== 'ready') {
@@ -651,6 +651,11 @@ final class CameraRecordingService
             throw new RuntimeException('Administrator session required');
         }
         return $actor;
+    }
+
+    private static function viewer(): array
+    {
+        return require_camera_viewer();
     }
 
     private static function parking(int $id): void

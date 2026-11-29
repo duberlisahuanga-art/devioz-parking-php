@@ -164,7 +164,7 @@ Autenticación, permisos, sesión, usuarios, reservas, cámaras, grabaciones, no
 
 - `069fbeb feat(auth): incorporar rol de personal de seguridad`
 - `92bdda2 feat(security): implementar panel operativo y permisos`
-- La documentación se registra en un commit posterior de esta rama.
+- `5d10558 docs: documentar rol de personal de seguridad`
 
 ## 40. Instalación y validación
 

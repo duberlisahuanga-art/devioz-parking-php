@@ -1,0 +1,24 @@
+/* Local refinements to the existing administrator croquis components. */
+.security-spaces > [data-live-status], .security-spaces .spaces-page-header p { color: var(--text) !important; }
+.security-spaces .spaces-layout { grid-template-columns: minmax(0, 1fr) 280px; }
+.security-spaces .security-map-help { color: var(--muted); font-size: 11px; margin: 0 0 12px; }
+.security-spaces :is(button, [tabindex]):focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+html:root .security-spaces .parking-slot.selected { border-color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
+.security-spaces .space-detail-card { min-width: 0; }
+.security-spaces .space-detail-section { overflow-wrap: anywhere; }
+.security-spaces .space-detail-header h3 { overflow-wrap: anywhere; }
+.security-spaces .space-detail-empty { text-align: center; padding: 24px 18px; }
+.security-spaces .space-detail-empty-icon { font-size: 28px; color: var(--primary); margin-bottom: 12px; }
+.security-spaces .space-detail-empty p { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+.security-spaces .space-available-message { display: flex; gap: 12px; padding: 20px 16px; }
+.security-spaces .space-available-icon { color: var(--text); font-size: 24px; }
+.security-spaces .space-available-message p { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+.security-spaces .parking-entry { color: #3f6212; }
+.security-spaces .spaces-kpi-card.is-available strong { color: #047857; }
+.security-spaces .spaces-kpi-card.is-reserved strong { color: #92400e; }
+html[data-theme=dark] .security-spaces .parking-entry { color: #bef264; }
+html[data-theme=dark] .security-spaces .spaces-kpi-card.is-available strong { color: #6ee7b7; }
+html[data-theme=dark] .security-spaces .spaces-kpi-card.is-reserved strong { color: #fcd34d; }
+@media (max-width: 1199px) {
+  .security-spaces .spaces-layout { grid-template-columns: minmax(0, 1fr); }
+}

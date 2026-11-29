@@ -1,0 +1,13 @@
+@startuml
+left to right direction
+actor Conductor
+actor Administrador
+actor "Personal de seguridad" as Seguridad
+rectangle "DEVIOZ PARKING" as Sistema
+Conductor --> Sistema : datos de cuenta, vehículos, reservas,\ncomprobantes y cancelaciones
+Sistema --> Conductor : disponibilidad, estados, historial\ny notificaciones
+Administrador --> Sistema : usuarios, pagos, cancelaciones,\negresos y configuración
+Sistema --> Administrador : indicadores, finanzas, auditoría,\nreservas y videovigilancia
+Seguridad --> Sistema : consultas operativas, ingresos y salidas
+Sistema --> Seguridad : vigencia, autorización, plazas, vehículos,\ncámaras y notificaciones operativas
+@enduml

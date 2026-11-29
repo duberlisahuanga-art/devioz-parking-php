@@ -1,0 +1,55 @@
+@startuml
+left to right direction
+skinparam shadowing false
+actor "Usuario autenticado" as User <<abstract>>
+actor Conductor as Driver
+actor "Personal de seguridad" as Security
+actor Administrador as Admin
+Driver --|> User
+Security --|> User
+Admin --|> User
+rectangle "DEVIOZ PARKING" {
+  usecase "Iniciar sesión" as Login
+  usecase "Gestionar perfil y\nnotificaciones" as Account
+  usecase "Gestionar vehículos\npropios" as OwnVehicles
+  usecase "Crear y renovar\nreserva mensual" as Reserve
+  usecase "Presentar pago Yape" as SubmitPayment
+  usecase "Adjuntar comprobante" as Voucher
+  usecase "Solicitar cancelación" as RequestCancel
+  usecase "Consultar reservas,\nplazas y vehículos" as OperationalRead
+  usecase "Registrar ingreso" as Checkin
+  usecase "Validar autorización\nde ingreso" as EntryPolicy
+  usecase "Registrar salida" as Checkout
+  usecase "Monitorear cámaras y\nconsultar grabaciones" as Monitor
+  usecase "Gestionar usuarios" as Users
+  usecase "Revisar pagos" as ReviewPayment
+  usecase "Aprobar pago" as ApprovePayment
+  usecase "Rechazar pago" as RejectPayment
+  usecase "Resolver cancelaciones" as ResolveCancel
+  usecase "Gestionar finanzas\ny auditoría" as Finance
+  usecase "Configurar cámaras" as CameraAdmin
+}
+User --> Login
+User --> Account
+Driver --> OwnVehicles
+Driver --> Reserve
+Driver --> SubmitPayment
+Driver --> RequestCancel
+Security --> OperationalRead
+Security --> Checkin
+Security --> Checkout
+Security --> Monitor
+Admin --> OperationalRead
+Admin --> Checkin
+Admin --> Checkout
+Admin --> Monitor
+Admin --> Users
+Admin --> ReviewPayment
+Admin --> ResolveCancel
+Admin --> Finance
+Admin --> CameraAdmin
+SubmitPayment ..> Voucher : <<include>>
+Checkin ..> EntryPolicy : <<include>>
+ApprovePayment ..> ReviewPayment : <<extend>>
+RejectPayment ..> ReviewPayment : <<extend>>
+@enduml

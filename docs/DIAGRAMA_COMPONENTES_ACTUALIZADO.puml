@@ -1,0 +1,25 @@
+@startuml
+skinparam componentStyle rectangle
+component "Panel administrador\nfrontend/admin" as AdminUI
+component "Panel seguridad\nfrontend/security" as SecurityUI
+component "Panel conductor\nfrontend/conductor" as DriverUI
+component "Layout, configuración y\nnotificaciones compartidas" as SharedUI
+component "Autenticación y permisos" as Auth
+component "Controladores" as Controllers
+component "Servicios\nauditoría, notificaciones, cámaras" as Services
+component "Modelos PDO" as Models
+database "MariaDB" as DB
+component "Puente WebRTC / DVR\n(dependencia configurada)" as Cameras
+AdminUI --> SharedUI
+SecurityUI --> SharedUI
+DriverUI --> SharedUI
+AdminUI --> Auth
+SecurityUI --> Auth
+DriverUI --> Auth
+Auth --> Controllers
+Controllers --> Services
+Controllers --> Models
+Services --> Models
+Models --> DB
+Services --> Cameras
+@enduml

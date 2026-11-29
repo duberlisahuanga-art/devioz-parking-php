@@ -37,7 +37,12 @@ final class SecurityController
             $today
         ));
 
-        return ['spaces' => $spaces, 'counts' => $counts->fetch() ?: [], 'movements' => $movements->fetchAll()];
+        return [
+            'spaces' => $spaces,
+            'counts' => $counts->fetch() ?: [],
+            'movements' => $movements->fetchAll(),
+            'space_map' => Space::allDetailed(),
+        ];
     }
 
     public static function spaces(): array

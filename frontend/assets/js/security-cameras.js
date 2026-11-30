@@ -71,5 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
         connect(button.closest('article').querySelector('video'), true);
     }));
     window.addEventListener('pagehide', () => videos.forEach(stop));
-    videos.forEach(video => connect(video));
+    document.addEventListener('security-camera-section', event => {
+        videos.forEach(video => event.detail === 'recordings' ? stop(video) : connect(video));
+    });
+    if (new URL(location.href).searchParams.get('camera_section') !== 'recordings') videos.forEach(video => connect(video));
 });

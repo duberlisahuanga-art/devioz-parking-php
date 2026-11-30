@@ -37,7 +37,9 @@ const assets = new Map([
       if (url.pathname.endsWith('/security/camaras.php')) return route.fulfill({ contentType: 'text/html', body: execFileSync(process.env.PHP_BIN || 'php', [path.join(root, 'tests/fixtures/security-cameras-ui.php'), scenario], { encoding: 'utf8' }) });
       if (url.pathname.endsWith('/camera-webrtc.js')) return route.fulfill({ contentType: 'application/javascript', body: `window.rtcInstances=[];window.DeviozCameraWebRTC=class{constructor(options){this.disposed=false;this.options=options;window.rtcInstances.push(this);options.onState('WebRTC de prueba');}dispose(){this.disposed=true;}};` });
       if (url.pathname.endsWith('/notificaciones.php')) return route.fulfill({ json: { items: [], unread_count: 0, read_count: 0 } });
-      if (url.pathname.endsWith('/security/grabaciones.php')) return route.fulfill({ json: { items: [] } });
+      if (url.pathname.endsWith('/security/grabaciones.php')) return route.fulfill({ json: url.searchParams.get('action') === 'calendar'
+        ? { month: '2026-11', days: [], latest_date: null }
+        : { items: [], total: 0, day_total: 0, hours: Array.from({ length: 24 }, (_, hour) => ({ hour, count: 0 })), page_size: 20, has_more: false } });
       if (url.pathname.startsWith('/devioz-parking-php/frontend/assets/')) return route.fulfill({ path: path.join(root, url.pathname.replace('/devioz-parking-php/', '')) });
       throw new Error(`Unexpected request: ${url.pathname}`);
     });
@@ -64,8 +66,10 @@ const assets = new Map([
         await page.waitForFunction(() => document.querySelector('video[data-camera-id="1"]').readyState >= 2);
         assert(await video(1).evaluate(el => el.videoWidth > 0 && el.videoHeight > 0));
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-        await page.locator('#load-recordings').click();
-        await expect(page.locator('[data-recording-feedback]')).toHaveText('No hay grabaciones disponibles.');
+        await page.locator('[data-security-tab="recordings"]').click();
+        await expect(page.locator('[data-library-empty]')).toHaveText('No hay grabaciones guardadas para este día.');
+        await page.locator('[data-security-tab="live"]').click();
+        await page.waitForFunction(() => document.querySelector('video[data-camera-id="1"]').readyState >= 2);
         // Capture an actual decoded frame instead of the sample's black opening.
         await video(1).evaluate(el => new Promise(resolve => {
           el.addEventListener('seeked', () => { el.pause(); resolve(); }, { once: true });

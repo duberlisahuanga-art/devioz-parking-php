@@ -332,7 +332,7 @@ function menu_items(string $role): array
         [
             'pagos',
             'bi-phone',
-            'Pagos Yape',
+            'Pagos',
             '/frontend/conductor/pagos.php',
             'Comprobantes y pagos',
         ],

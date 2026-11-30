@@ -169,7 +169,7 @@ $selected =
 */
 
 render_page_start(
-    'Pagos Yape',
+    'Pagos',
     'pagos'
 );
 ?>
@@ -181,7 +181,7 @@ render_page_start(
 <div class="mb-4">
 
     <h2 class="h5 mb-1">
-        Pagos Yape
+        Pagos
     </h2>
 
     <p class="text-secondary mb-0">

@@ -6,6 +6,9 @@ Conserva la navegación, el selector de tema y la autorización `require_securit
 
 ## Interacciones
 
+- La leyenda muestra Disponibles, Ocupadas y Reservadas. El estado interno
+  de mantenimiento se conserva en el mapa y los datos, sin añadir un filtro
+  de mantenimiento a la distribución.
 - Pulsar un estado de la distribución filtra las plazas del mapa. Volver a
   pulsarlo o usar «Mostrar todas» restablece la vista.
 - Pulsar una plaza muestra su código, estado y piso. Los botones admiten teclado

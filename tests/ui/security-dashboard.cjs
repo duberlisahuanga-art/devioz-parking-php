@@ -63,8 +63,10 @@ const assets = new Map([
         assert.equal(await first.getAttribute('aria-pressed'), 'true');
         assert.match(await page.locator('[data-ops-detail]').innerText(), /P-01 · Reservada · Piso 1/);
         assert.equal(await first.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(37, 99, 235)');
-        await page.locator('[data-ops-filter="maintenance"]').click();
-        assert.equal(await page.locator('[data-ops-map-empty]').isVisible(), true);
+        assert.equal(await page.locator('[data-ops-filter]').count(), 3);
+        assert.equal(await page.locator('[data-ops-filter="maintenance"]').count(), 0);
+        await page.locator('[data-ops-filter="occupied"]').click();
+        assert.equal(await page.locator('[data-ops-space]:visible').count(), 1);
         assert.equal(await first.getAttribute('aria-pressed'), 'false');
         await page.locator('[data-ops-reset]').click();
         assert.equal(await page.locator('[data-ops-space]:visible').count(), 40);

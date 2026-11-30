@@ -73,7 +73,7 @@ render_page_start('Centro de control operativo', 'dashboard');
                     <div><strong><?= h((string) $total) ?></strong><span>Plazas</span></div>
                 </div>
                 <div class="ops-legend" aria-label="Filtrar mapa por estado">
-                    <?php foreach ($states as $state => $label): ?>
+                    <?php foreach (array_diff_key($states, ['maintenance' => true]) as $state => $label): ?>
                         <button type="button" data-ops-filter="<?= h($state) ?>" aria-pressed="false" aria-controls="opsMap" class="ops-tone-<?= h($state) ?>">
                             <span class="ops-dot" aria-hidden="true"></span><span><?= h($label) ?></span><strong><?= h((string) ($spaces[$state] ?? 0)) ?></strong>
                         </button>

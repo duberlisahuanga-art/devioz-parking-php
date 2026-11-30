@@ -5,11 +5,13 @@ mediante el reproductor autenticado existente o HLS mediante la misma versión
 de hls.js que el administrador (1.6.13), con alternativa HLS nativa del navegador.
 Antes intentaba abrir también las fuentes HLS como WebRTC.
 
-Las cámaras HLS activas sin URL usan el vídeo público de prueba ya incluido en
+Únicamente Zona A puede utilizar el vídeo público de prueba ya incluido en
 `database/sql/seeds.sql`: `https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8`.
 El texto del reproductor lo identifica como vídeo de referencia, ajeno al
 estacionamiento. El botón «Ver vídeo de referencia» permite abrirlo explícitamente
-en otra cámara activa, sin guardar ni sustituir su configuración.
+en Zona A, sin guardar ni sustituir su configuración. Zona B, C y D no tienen
+botón de referencia ni utilizan esa muestra, aunque esté guardada como su URL HLS.
+Una zona sin fuente real muestra «Sin señal del DVR configurada».
 «Reconectar» vuelve a la fuente configurada. Las cámaras inactivas no se reproducen.
 Un fallo de una fuente real se informa como error, sin reemplazarla silenciosamente.
 

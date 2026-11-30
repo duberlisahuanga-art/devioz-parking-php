@@ -44,6 +44,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
     const request = async (action, fields, signal) => {
+        // Local webcam recordings are not DVR footage. Keep this library empty
+        // until a DVR history source is integrated; never query the webcam list.
+        if (root.dataset.recordingsSource === 'dvr-pending') {
+            if (action === 'calendar') {
+                const current = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Lima' }).format(new Date()).slice(0, 7);
+                return { month: fields.month || current, days: [], latest_date: null };
+            }
+            return { items: [], total: 0, day_total: 0, page_size: 20, has_more: false,
+                hours: Array.from({ length: 24 }, (_, hour) => ({ hour, count: 0 })) };
+        }
         const url = new URL(root.dataset.recordingsEndpoint, location.href);
         url.searchParams.set('action', action); url.searchParams.set('parking_id', root.dataset.parking);
         for (const [key, value] of Object.entries(fields)) if (value !== null) url.searchParams.set(key, value);

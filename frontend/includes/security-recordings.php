@@ -5,8 +5,8 @@ declare(strict_types=1);
 ?>
 <section id="security-panel-recordings" role="tabpanel" aria-labelledby="security-tab-recordings" data-security-panel="recordings" tabindex="0" hidden>
     <section class="camera-hmi-panel camera-recordings-panel" aria-labelledby="security-recordings-title">
-        <div class="camera-recordings-heading"><div><h3 id="security-recordings-title">Grabaciones guardadas</h3><p>Elige un día y una hora para encontrar y reproducir tus vídeos.</p></div><button type="button" data-security-recording-action="refresh"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Actualizar grabaciones</button></div>
-        <p class="camera-library__note">Horas de Lima. Aquí se consultan los vídeos locales guardados en el sistema. Los intervalos sin vídeos no tienen grabación disponible; el historial del DVR aún no está integrado.</p>
+        <div class="camera-recordings-heading"><div><h3 id="security-recordings-title">Grabaciones del DVR</h3><p>Consulta de vídeos de las cámaras del estacionamiento.</p></div><button type="button" data-security-recording-action="refresh"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Actualizar grabaciones</button></div>
+        <p class="camera-library__note">El historial del DVR aún no está integrado. No se muestran grabaciones de la cámara de este equipo. El calendario estará disponible con vídeos cuando se conecte el historial del DVR.</p>
         <p data-library-feedback role="status" aria-live="polite"></p>
         <div class="camera-library__layout">
             <section class="camera-library__calendar" aria-labelledby="security-month-title">

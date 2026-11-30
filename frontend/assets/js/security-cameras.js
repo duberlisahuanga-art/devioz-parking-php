@@ -32,6 +32,8 @@ document.addEventListener('DOMContentLoaded', () => {
             output.classList.toggle('text-danger', kind === 'error');
         };
         if (video.dataset.cameraStatus !== 'active') { state('Cámara inactiva.'); return; }
+        const referenceAllowed = video.dataset.cameraReferenceAllowed === '1';
+        if (reference && !referenceAllowed) { state('Vídeo de referencia disponible solo en Zona A.'); return; }
         if (!reference && video.dataset.cameraProtocol === 'webrtc') {
             if (!window.DeviozCameraWebRTC) { state('No se pudo cargar WebRTC.', 'error'); return; }
             const rtc = new window.DeviozCameraWebRTC({ video, cameraId: Number(video.dataset.cameraId),
@@ -39,8 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
             player.dispose = () => { disposed = true; events.abort(); rtc.dispose(); };
             return;
         }
-        const url = reference || !video.dataset.cameraUrl ? grid.dataset.referenceUrl : video.dataset.cameraUrl;
+        const url = reference || (!video.dataset.cameraUrl && referenceAllowed) ? grid.dataset.referenceUrl : video.dataset.cameraUrl;
         const isReference = url === grid.dataset.referenceUrl;
+        if ((!url || isReference) && !referenceAllowed) { state('Sin señal del DVR configurada.'); return; }
         const label = isReference ? 'Vídeo de referencia · no es una cámara del estacionamiento' : 'Fuente HLS configurada';
         if (!safeUrl(url)) { state('Fuente de vídeo no válida o incompatible con HTTPS.', 'error'); return; }
         const play = () => {

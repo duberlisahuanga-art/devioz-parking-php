@@ -53,15 +53,15 @@ const assets = new Map([
         await page.reload();
         await page.waitForFunction(() => document.querySelector('video[data-camera-id="1"]').readyState >= 2, { timeout: 20000 });
         await expect(state(1)).toContainText('Vídeo de referencia');
-        await expect(state(2)).toContainText('Vídeo de referencia');
+        await expect(state(2)).toHaveText('Sin señal del DVR configurada.');
+        assert.equal(await video(2).getAttribute('src'), null);
+        assert.equal(await page.locator('[data-camera-reference]').count(), 1);
         await expect(state(3)).toHaveText('Cámara inactiva.');
         assert.equal(await video(3).getAttribute('src'), null);
         assert.equal(await page.evaluate(() => window.rtcInstances.length), 1);
         await expect(state(4)).toHaveText('WebRTC de prueba');
-        await video(4).locator('xpath=ancestor::article').locator('[data-camera-reference]').click();
-        await expect(state(4)).toContainText('Vídeo de referencia');
-        assert(await page.evaluate(() => window.rtcInstances[0].disposed));
         await page.locator('#reconnect-cameras').click();
+        assert(await page.evaluate(() => window.rtcInstances[0].disposed));
         await expect(state(4)).toHaveText('WebRTC de prueba');
         await page.waitForFunction(() => document.querySelector('video[data-camera-id="1"]').readyState >= 2);
         assert(await video(1).evaluate(el => el.videoWidth > 0 && el.videoHeight > 0));
@@ -78,7 +78,7 @@ const assets = new Map([
         await page.evaluate(() => { document.activeElement.blur(); window.scrollTo({ top: 0, behavior: 'instant' }); });
         fs.mkdirSync(path.join(root, 'test-results/security-cameras'), { recursive: true });
         await page.screenshot({ path: path.join(root, `test-results/security-cameras/${theme}-${width}.png`), fullPage: true });
-        console.log(`PASS ${theme} ${width}px: decoded HLS video, reference labels, RTC routing, reconnect, inactive and recordings`);
+        console.log(`PASS ${theme} ${width}px: reference only in Zone A, no sample in B/D, RTC routing, reconnect, inactive and empty DVR library`);
       }
     }
     broken = true;

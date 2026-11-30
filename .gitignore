@@ -21,3 +21,7 @@ tools/runtime/
 tools/*.tmp
 tools/composer-installer.sig
 .env
+
+# Documentos locales para el informe académico
+/ANALISIS_INTEGRAL_PROYECTO.md
+/DIAGRAMA_CASOS_DE_USO_UNIFICADO.md

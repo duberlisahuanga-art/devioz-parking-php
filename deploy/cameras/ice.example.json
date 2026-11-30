@@ -1,0 +1,7 @@
+{
+  "stun_urls": [],
+  "turn_urls": ["turns:relay.tu-dominio.example:5349?transport=tcp"],
+  "turn_shared_secret": "REEMPLAZAR_POR_SECRETO_PRIVADO_DEL_SERVICIO_TURN",
+  "ttl_seconds": 600,
+  "transport_policy": "all"
+}

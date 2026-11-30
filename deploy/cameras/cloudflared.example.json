@@ -1,0 +1,11 @@
+{
+  "tunnel": "REEMPLAZAR_UUID_DEL_TUNEL",
+  "credentials-file": "C:/RUTA_PRIVADA/UUID_DEL_TUNEL.json",
+  "ingress": [
+    {
+      "hostname": "parking.tu-dominio.example",
+      "service": "http://127.0.0.1:80"
+    },
+    { "service": "http_status:404" }
+  ]
+}

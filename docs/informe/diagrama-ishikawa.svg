@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama de Ishikawa — DEVIOZ PARKING</title>
+  <desc id="desc">Seis grupos de causas propuestas para analizar las dificultades en la gestión del estacionamiento y el control de abonados: procesos, información, herramientas, personal, control operativo y seguimiento. Las causas requieren validación con el cliente.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#2563eb"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#172554}
+      .title{font-size:34px;font-weight:700}
+      .subtitle{font-size:21px;fill:#475569}
+      .category{font-size:23px;font-weight:700;fill:#fff}
+      .cause{font-size:21px;fill:#334155}
+      .branch{stroke:#2563eb;stroke-width:4;fill:none}
+      .rib{stroke:#94a3b8;stroke-width:2;fill:none}
+      .dot{fill:#2563eb}
+      .effect{font-size:25px;font-weight:700;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1800" height="1120" fill="#f8fafc"/>
+  <text x="65" y="65" class="title">Diagrama de Ishikawa · DEVIOZ PARKING</text>
+  <text x="65" y="105" class="subtitle">Diseño y prototipado de una plataforma web para la gestión de estacionamientos y el control de abonados</text>
+
+  <path d="M65 555 H1450" stroke="#2563eb" stroke-width="7" marker-end="url(#arrow)"/>
+  <text x="70" y="535" font-size="18" fill="#64748b">CAUSAS PROPUESTAS</text>
+
+  <path d="M160 240 L405 555" class="branch"/>
+  <path d="M600 240 L845 555" class="branch"/>
+  <path d="M1040 240 L1285 555" class="branch"/>
+  <path d="M160 885 L405 555" class="branch"/>
+  <path d="M600 885 L845 555" class="branch"/>
+  <path d="M1040 885 L1285 555" class="branch"/>
+
+  <rect x="65" y="173" width="365" height="57" rx="10" fill="#2563eb"/>
+  <text x="247" y="210" text-anchor="middle" class="category">1. PROCESOS</text>
+  <rect x="505" y="173" width="365" height="57" rx="10" fill="#2563eb"/>
+  <text x="687" y="210" text-anchor="middle" class="category">2. INFORMACIÓN</text>
+  <rect x="945" y="173" width="365" height="57" rx="10" fill="#2563eb"/>
+  <text x="1127" y="210" text-anchor="middle" class="category">3. HERRAMIENTAS</text>
+
+  <path d="M95 310 H214 M95 400 H284 M95 490 H354" class="rib"/>
+  <circle cx="95" cy="310" r="4" class="dot"/><circle cx="95" cy="400" r="4" class="dot"/><circle cx="95" cy="490" r="4" class="dot"/>
+  <text x="95" y="275" class="cause"><tspan x="95">Criterios de reserva</tspan><tspan x="95" dy="25">poco definidos</tspan></text>
+  <text x="95" y="365" class="cause"><tspan x="95">Validación de pagos</tspan><tspan x="95" dy="25">sin un flujo uniforme</tspan></text>
+  <text x="95" y="455" class="cause"><tspan x="95">Renovaciones y cancelaciones</tspan><tspan x="95" dy="25">sin un procedimiento común</tspan></text>
+
+  <path d="M535 310 H654 M535 400 H724 M535 490 H794" class="rib"/>
+  <circle cx="535" cy="310" r="4" class="dot"/><circle cx="535" cy="400" r="4" class="dot"/><circle cx="535" cy="490" r="4" class="dot"/>
+  <text x="535" y="275" class="cause"><tspan x="535">Datos de abonados y vehículos</tspan><tspan x="535" dy="25">dispersos o incompletos</tspan></text>
+  <text x="535" y="365" class="cause"><tspan x="535">Reservas y pagos</tspan><tspan x="535" dy="25">sin vinculación clara</tspan></text>
+  <text x="535" y="455" class="cause"><tspan x="535">Historial de mensualidades</tspan><tspan x="535" dy="25">difícil de consultar</tspan></text>
+
+  <path d="M975 310 H1094 M975 400 H1164 M975 490 H1234" class="rib"/>
+  <circle cx="975" cy="310" r="4" class="dot"/><circle cx="975" cy="400" r="4" class="dot"/><circle cx="975" cy="490" r="4" class="dot"/>
+  <text x="975" y="275" class="cause"><tspan x="975">Registros en medios</tspan><tspan x="975" dy="25">separados</tspan></text>
+  <text x="975" y="365" class="cause"><tspan x="975">Falta de una vista compartida</tspan><tspan x="975" dy="25">de disponibilidad de plazas</tspan></text>
+  <text x="975" y="455" class="cause"><tspan x="975">Consultas que requieren</tspan><tspan x="975" dy="25">revisión manual de registros</tspan></text>
+
+  <rect x="65" y="905" width="365" height="57" rx="10" fill="#1d4ed8"/>
+  <text x="247" y="942" text-anchor="middle" class="category">4. PERSONAL</text>
+  <rect x="505" y="905" width="365" height="57" rx="10" fill="#1d4ed8"/>
+  <text x="687" y="942" text-anchor="middle" class="category">5. CONTROL OPERATIVO</text>
+  <rect x="945" y="905" width="365" height="57" rx="10" fill="#1d4ed8"/>
+  <text x="1127" y="942" text-anchor="middle" class="category">6. SEGUIMIENTO</text>
+
+  <path d="M95 635 H346 M95 735 H271 M95 835 H197" class="rib"/>
+  <circle cx="95" cy="635" r="4" class="dot"/><circle cx="95" cy="735" r="4" class="dot"/><circle cx="95" cy="835" r="4" class="dot"/>
+  <text x="95" y="670" class="cause"><tspan x="95">Responsabilidades de registro</tspan><tspan x="95" dy="25">poco delimitadas</tspan></text>
+  <text x="95" y="770" class="cause"><tspan x="95">Capacitación insuficiente</tspan><tspan x="95" dy="25">en el procedimiento operativo</tspan></text>
+  <text x="95" y="870" class="cause">Dependencia de una sola persona</text>
+
+  <path d="M535 635 H786 M535 735 H711 M535 835 H637" class="rib"/>
+  <circle cx="535" cy="635" r="4" class="dot"/><circle cx="535" cy="735" r="4" class="dot"/><circle cx="535" cy="835" r="4" class="dot"/>
+  <text x="535" y="670" class="cause"><tspan x="535">Ingresos sin comprobación</tspan><tspan x="535" dy="25">uniforme de pago y vigencia</tspan></text>
+  <text x="535" y="770" class="cause"><tspan x="535">Entradas y salidas</tspan><tspan x="535" dy="25">registradas fuera de tiempo</tspan></text>
+  <text x="535" y="870" class="cause">Estado de plazas desactualizado</text>
+
+  <path d="M975 635 H1226 M975 735 H1151 M975 835 H1077" class="rib"/>
+  <circle cx="975" cy="635" r="4" class="dot"/><circle cx="975" cy="735" r="4" class="dot"/><circle cx="975" cy="835" r="4" class="dot"/>
+  <text x="975" y="670" class="cause"><tspan x="975">Vencimientos revisados</tspan><tspan x="975" dy="25">sin una frecuencia definida</tspan></text>
+  <text x="975" y="770" class="cause"><tspan x="975">Conciliación irregular</tspan><tspan x="975" dy="25">de pagos y movimientos</tspan></text>
+  <text x="975" y="870" class="cause">Acciones sin trazabilidad suficiente</text>
+
+  <rect x="1460" y="423" width="300" height="264" rx="18" fill="#172554"/>
+  <text x="1610" y="464" text-anchor="middle" font-size="17" fill="#bfdbfe" style="fill:#bfdbfe">EFECTO / PROBLEMA CENTRAL</text>
+  <text x="1610" y="512" text-anchor="middle" class="effect"><tspan x="1610">Dificultades en la</tspan><tspan x="1610" dy="34">gestión del</tspan><tspan x="1610" dy="34">estacionamiento</tspan><tspan x="1610" dy="34">y el control de</tspan><tspan x="1610" dy="34">abonados</tspan></text>
+
+  <rect x="65" y="1000" width="1695" height="80" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="85" y="1032" font-size="20" font-weight="700">Alcance: propuesta de análisis causal para Prácticas I.</text>
+  <text x="85" y="1061" font-size="19" style="fill:#475569">Validar cada causa mediante entrevistas, observación y revisión de registros del cliente antes de presentarla como hallazgo.</text>
+</svg>

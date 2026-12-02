@@ -2197,7 +2197,7 @@ $authMode = (
 
 
                     <h2>
-                        Qué es Devioz
+                        Qué es Deviozparking
                     </h2>
 
 
@@ -2209,7 +2209,7 @@ $authMode = (
 
                         es una plataforma web orientada
                         a la gestión digital de un
-                        estacionamiento mensual.
+                        estacionamiento mensual de 40 plazas.
 
                     </p>
 
@@ -2225,6 +2225,13 @@ $authMode = (
                         espacios, reservas, pagos, cámaras
                         y auditoría desde un mismo sistema.
 
+                    </p>
+
+                    <p>
+                        El sistema centraliza usuarios, vehículos,
+                        reservas, pagos, espacios, cámaras y auditoría
+                        para reemplazar los procesos manuales por una
+                        gestión web organizada y trazable.
                     </p>
 
                 </div>
@@ -2696,10 +2703,11 @@ $authMode = (
 
                 <p>
 
-                    DEVIOZ busca digitalizar el proceso
-                    de administración de un estacionamiento
-                    físico con una experiencia simple
-                    para conductores y administradores.
+                    El proyecto nace de la necesidad de mejorar
+                    la atención en un estacionamiento físico,
+                    facilitar las tareas diarias y ofrecer una
+                    experiencia clara para conductores,
+                    administradores y personal de seguridad.
 
                 </p>
 
@@ -2713,28 +2721,28 @@ $authMode = (
                     <div>
 
                         <h3>
-                            Estacionamiento Devioz
+                            Una gestión pensada para las personas
                         </h3>
 
 
                         <p>
 
-                            El sistema centraliza usuarios,
-                            vehículos, reservas, pagos,
-                            espacios, cámaras y auditoría.
-
-                            Actualmente trabaja con una
-                            operación mensual de 40 plazas.
+                            La propuesta busca reducir el tiempo
+                            dedicado a consultas y registros manuales,
+                            facilitar la coordinación del equipo
+                            y dar al conductor mayor claridad sobre
+                            el uso del servicio mensual.
 
                         </p>
 
 
                         <p class="mb-0">
 
-                            La aplicación está orientada
-                            a reemplazar procesos manuales
-                            por una gestión web organizada,
-                            segura y trazable.
+                            Su enfoque prioriza una interfaz sencilla,
+                            información accesible y responsabilidades
+                            definidas para cada usuario, como base
+                            para una atención más ordenada y la
+                            mejora continua del servicio.
 
                         </p>
 
